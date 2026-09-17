@@ -1,15 +1,60 @@
+"use client";
+
+import { motion } from "motion/react";
+
+const TECH_GROUPS = [
+  {
+    title: "Foundations",
+    tags: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3", "Web Accessibility (WCAG)"],
+  },
+  {
+    title: "Frontend",
+    tags: ["React.js", "Next.js", "Redux", "Context API", "Tailwind CSS", "Bootstrap"],
+  },
+  {
+    title: "Backend",
+    tags: ["Node.js", "Express.js", "MongoDB", "PostgreSQL", "MySQL", "Firebase", "REST APIs"],
+  },
+  {
+    title: "Testing & Tools",
+    tags: [
+      "Vitest",
+      "Unit Testing",
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "CI/CD",
+      "Vercel",
+      "Figma",
+      "Jira",
+      "Agile/Scrum",
+    ],
+  },
+];
+
+const reveal = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+};
+
 export default function About() {
   return (
     <section id="about">
-      <div className="eyebrow">01 · System Profile</div>
-      <h2 style={{ fontSize: "clamp(1.7rem, 4vw, 2.3rem)" }}>
-        Hello, I&apos;m Faiz Bahu.
-      </h2>
+      <div className="wrap">
+        <motion.h2
+          className="section-heading"
+          {...reveal}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          About
+        </motion.h2>
 
-      <div className="profile-card">
-        <span className="profile-status">Open to opportunities</span>
-
-        <p className="about-text">
+        <motion.p
+          className="about-text"
+          {...reveal}
+          transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+        >
           I&apos;m a Full Stack Developer with 5+ years of experience
           building scalable, high-performance web applications using
           React.js, Next.js, Node.js, Express.js, MongoDB, TypeScript,
@@ -19,27 +64,40 @@ export default function About() {
           track record of cutting page load times by up to 40% and
           frontend defects by 30% through clean architecture and robust
           state management.
-        </p>
-        <div className="badge-row">
-          <span className="badge">
-            M.S. Computer Science — COMSATS University Islamabad
-          </span>
-          <span className="badge">Meta Front-End Developer Certificate</span>
-          <span className="badge">Agile / Scrum</span>
-        </div>
-        <div className="stat-pills">
-          <div className="stat-pill">
-            <div className="stat-pill-label">Full-Stack</div>
-            <div className="stat-pill-value">5+ yrs experience</div>
-          </div>
-          <div className="stat-pill">
-            <div className="stat-pill-label">React &amp; Node</div>
-            <div className="stat-pill-value">15+ APIs shipped</div>
-          </div>
-          <div className="stat-pill">
-            <div className="stat-pill-label">Impact</div>
-            <div className="stat-pill-value">40% faster loads</div>
-          </div>
+        </motion.p>
+
+        <motion.div
+          className="tech-heading"
+          {...reveal}
+          transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        >
+          Technologies
+        </motion.div>
+
+        <div className="tech-grid">
+          {TECH_GROUPS.map((group, i) => (
+            <motion.div
+              className="tech-card"
+              key={group.title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{
+                duration: 0.6,
+                delay: 0.1 + i * 0.08,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              <h3>{group.title}</h3>
+              <div className="tag-row">
+                {group.tags.map((tag) => (
+                  <span className="tag" key={tag}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

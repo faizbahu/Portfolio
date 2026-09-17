@@ -1,25 +1,59 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion } from "motion/react";
+
+const LINKS = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact" },
+];
+
 export default function Nav() {
+  const [active, setActive] = useState("home");
+
+  useEffect(() => {
+    const sections = LINKS.map((l) => document.getElementById(l.id)).filter(
+      Boolean
+    );
+
+    function handleScroll() {
+      const y = window.scrollY + window.innerHeight * 0.35;
+      let current = sections[0]?.id;
+      for (const section of sections) {
+        if (section.offsetTop <= y) {
+          current = section.id;
+        }
+      }
+      setActive(current);
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <nav>
-      <div className="nav-inner">
-        <div className="brand">
-          faiz<span className="accent">@</span>bahu
-          <span className="accent">:~$</span>
-        </div>
-        <div className="navlinks">
-          <a href="#about">
-            <span className="mono">01.</span> About
+      <div className="nav-pill">
+        {LINKS.map((link) => (
+          <a
+            key={link.id}
+            href={`#${link.id}`}
+            className={`nav-link${active === link.id ? " active" : ""}`}
+          >
+            {link.label}
+            {active === link.id && (
+              <motion.div
+                layoutId="nav-underline"
+                className="nav-underline"
+                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+              />
+            )}
           </a>
-          <a href="#skills">
-            <span className="mono">02.</span> Skills
-          </a>
-          <a href="#projects">
-            <span className="mono">03.</span> Projects
-          </a>
-          <a href="#contact">
-            <span className="mono">04.</span> Contact
-          </a>
-        </div>
+        ))}
       </div>
     </nav>
   );

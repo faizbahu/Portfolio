@@ -1,118 +1,91 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 
 export default function Contact() {
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  const fullName = [firstName, lastName].filter(Boolean).join(" ");
-
-  function renderVal(value, placeholder) {
-    if (!value) {
-      return <span className="val empty">{placeholder}</span>;
-    }
-    return <span className="val">&quot;{value}&quot;</span>;
-  }
-
   function handleSubmit(e) {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${fullName || "a visitor"}`);
-    const body = encodeURIComponent(
-      `Name: ${fullName}\nEmail: ${email}\n\n${message}`
-    );
+    const subject = encodeURIComponent("Portfolio inquiry");
+    const body = encodeURIComponent(`From: ${email}\n\n${message}`);
     window.location.href = `mailto:faizbahu123@gmail.com?subject=${subject}&body=${body}`;
   }
 
   return (
     <section id="contact">
-      <div className="contact-panel">
-        <div className="eyebrow">04 · Live Dispatch Mode</div>
-        <h2 style={{ fontSize: "clamp(1.6rem, 4vw, 2.1rem)" }}>
-          Let&apos;s build something exceptional.
-        </h2>
-        <p>
-          Fill out the transmission form, or reach me directly — either
-          way, open to full-stack roles and freelance projects.
-        </p>
+      <div className="wrap">
+        <motion.div
+          className="contact-lead"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          The scroll ends here, but the story continues. Say Hello.
+        </motion.div>
 
-        <div className="contact-grid">
-          <div className="json-preview">
-            <div>{"{"}</div>
-            <div>
-              &nbsp;&nbsp;<span className="key">sender</span>:{" "}
-              {renderVal(fullName, "[awaiting name]")},
-            </div>
-            <div>
-              &nbsp;&nbsp;<span className="key">email</span>:{" "}
-              {renderVal(email, "[awaiting email]")},
-            </div>
-            <div>
-              &nbsp;&nbsp;<span className="key">message</span>:{" "}
-              {renderVal(message, "[awaiting message]")}
-            </div>
-            <div>{"}"}</div>
-          </div>
+        <motion.h2
+          className="section-heading contact-sub-heading"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+        >
+          Let&apos;s get in touch
+        </motion.h2>
 
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="form-row">
-              <input
-                id="firstName"
-                placeholder="First name"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                required
-              />
-              <input
-                id="lastName"
-                placeholder="Last name"
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-              />
-            </div>
+        <motion.p
+          className="contact-reach"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        >
+          Reach me at <a href="mailto:faizbahu123@gmail.com">faizbahu123@gmail.com</a> or{" "}
+          <a href="tel:+923188334731">+92 318 8334731</a>, or use the form below.
+        </motion.p>
+
+        <motion.form
+          className="contact-form"
+          onSubmit={handleSubmit}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="field">
+            <label htmlFor="email">Email</label>
             <input
               id="email"
               type="email"
-              placeholder="Email address"
+              placeholder="your-email@gmail.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
             />
+          </div>
+          <div className="field">
+            <label htmlFor="message">Message</label>
             <textarea
               id="message"
-              placeholder="Type your message here..."
+              placeholder="Your message..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               required
             />
-            <div className="contact-links">
-              <button type="submit" className="btn btn-primary">
-                Let&apos;s get started →
-              </button>
-              <a className="btn btn-ghost" href="tel:+923188334731">
-                ☎ +92 318 8334731
-              </a>
-              <a
-                className="btn btn-ghost"
-                href="https://github.com/faizbahu"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub ↗
-              </a>
-              <a
-                className="btn btn-ghost"
-                href="https://www.linkedin.com/in/faizbahu/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn ↗
-              </a>
-            </div>
-          </form>
-        </div>
+          </div>
+          <div className="contact-submit-row">
+            <button type="submit" className="btn-submit">
+              Submit
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </motion.form>
       </div>
     </section>
   );

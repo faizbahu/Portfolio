@@ -1,8 +1,9 @@
+const LAST_UPDATED = "17 Sep 2026";
+
 export default function Footer() {
   return (
     <footer>
-      faiz@bahu:~$ built with React patterns, shipped as a single page — ©
-      2026
+      Last updated: {LAST_UPDATED} • © 2026 Faiz Bahu
     </footer>
   );
 }
