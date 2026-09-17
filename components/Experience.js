@@ -96,48 +96,50 @@ export default function Experience() {
         </motion.h2>
 
         <div className="timeline">
-          <div className="timeline-cards">
-            {ROLES.map((job, i) => (
-              <motion.div
-                className="exp-card"
-                key={job.company + job.dates}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{
-                  duration: 0.6,
-                  delay: Math.min(i * 0.05, 0.2),
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-              >
-                <div className="exp-top">
-                  <div>
-                    <div className="exp-company">{job.company}</div>
-                    <div style={{ color: "var(--text-dim)", fontSize: "0.85rem", marginTop: 2 }}>
-                      {job.place}
-                    </div>
-                  </div>
-                  <span className="exp-dates">{job.dates}</span>
-                </div>
-                <div className="exp-role">{job.role}</div>
-                <ul className="exp-bullets">
-                  {job.bullets.map((bullet, bi) => (
-                    <li key={bi}>{bullet}</li>
-                  ))}
-                </ul>
-                <div className="tag-row exp-tags">
-                  {job.tags.map((tag) => (
-                    <span className="tag" key={tag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
           <div className="timeline-line">
             <motion.div className="timeline-dot" style={{ top: dotTop }} />
+          </div>
+
+          <div className="timeline-cards">
+            {ROLES.map((job, i) => {
+              const side = i % 2 === 0 ? "left" : "right";
+              return (
+                <motion.div
+                  className={`exp-card side-${side}`}
+                  key={job.company + job.dates}
+                  initial={{ opacity: 0, x: side === "left" ? -48 : 48 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{
+                    duration: 0.7,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                >
+                  <div className="exp-top">
+                    <div>
+                      <div className="exp-company">{job.company}</div>
+                      <div style={{ color: "var(--text-dim)", fontSize: "0.85rem", marginTop: 2 }}>
+                        {job.place}
+                      </div>
+                    </div>
+                    <span className="exp-dates">{job.dates}</span>
+                  </div>
+                  <div className="exp-role">{job.role}</div>
+                  <ul className="exp-bullets">
+                    {job.bullets.map((bullet, bi) => (
+                      <li key={bi}>{bullet}</li>
+                    ))}
+                  </ul>
+                  <div className="tag-row exp-tags">
+                    {job.tags.map((tag) => (
+                      <span className="tag" key={tag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

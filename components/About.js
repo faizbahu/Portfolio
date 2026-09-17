@@ -42,29 +42,35 @@ export default function About() {
   return (
     <section id="about">
       <div className="wrap">
-        <motion.h2
-          className="section-heading"
-          {...reveal}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        >
-          About
-        </motion.h2>
+        <div className="about-intro">
+          <motion.h2
+            className="section-heading"
+            {...reveal}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            About
+          </motion.h2>
 
-        <motion.p
-          className="about-text"
-          {...reveal}
-          transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-        >
-          I&apos;m a Full Stack Developer with 5+ years of experience
-          building scalable, high-performance web applications using
-          React.js, Next.js, Node.js, Express.js, MongoDB, TypeScript,
-          Redux, and Tailwind CSS. I design RESTful APIs, implement
-          authentication and database solutions, and integrate AI-powered
-          features and third-party services into production apps — with a
-          track record of cutting page load times by up to 40% and
-          frontend defects by 30% through clean architecture and robust
-          state management.
-        </motion.p>
+          <motion.p
+            className="about-text"
+            {...reveal}
+            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          >
+            I&apos;m a <strong>Full Stack Developer</strong> with{" "}
+            <strong>5+ years</strong> of experience building scalable,
+            high-performance web applications using{" "}
+            <strong>
+              React.js, Next.js, Node.js, Express.js, MongoDB
+            </strong>
+            , TypeScript, Redux, and Tailwind CSS. I design{" "}
+            <strong>RESTful APIs</strong>, implement authentication and
+            database solutions, and integrate AI-powered features and
+            third-party services into production apps — with a track
+            record of cutting page load times by up to <strong>40%</strong>{" "}
+            and frontend defects by <strong>30%</strong> through clean
+            architecture and robust state management.
+          </motion.p>
+        </div>
 
         <motion.div
           className="tech-heading"
