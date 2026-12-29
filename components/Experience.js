@@ -5,13 +5,27 @@ import { motion, useScroll, useTransform } from "motion/react";
 
 const ROLES = [
   {
+    company: "Prompt Sphere",
+    place: "Islamabad, Pakistan",
+    role: "Full Stack Developer",
+    dates: "Sep 2026 – Present",
+    bullets: [
+      <>Develop and maintain a full-stack admin panel using React.js, Next.js, Node.js, Express.js, and PostgreSQL/MongoDB.</>,
+      <>Own both frontend and backend — RESTful and GraphQL APIs, Redis caching, database operations, and authentication.</>,
+      <>Optimized admin panel performance, improving speed by <strong>15%</strong>, and built reusable components tested with Jest and React Testing Library.</>,
+      <>Moving key services toward a microservices architecture, containerized with Docker and deployed on AWS.</>,
+    ],
+    tags: ["React.js", "Next.js", "Node.js", "GraphQL", "PostgreSQL", "Redis", "Docker", "AWS"],
+  },
+  {
     company: "MAAC",
     place: "Medina, Saudi Arabia",
     role: "Full Stack Developer",
-    dates: "April 2025 – Aug 2026",
+    dates: "Apr 2025 – Aug 2026",
     bullets: [
       <>Developed and maintained 10+ full-stack features using React.js, Next.js, Node.js, Express.js, and MongoDB, focusing on scalable, production-ready solutions.</>,
       <>Designed and integrated 15+ RESTful APIs, implementing authentication, authorization, and secure frontend–backend communication.</>,
+      <>Built 30+ reusable UI components with React.js and Tailwind CSS, keeping the user experience consistent.</>,
       <>Optimized application performance and resolved frontend, backend, API, and deployment issues, contributing to <strong>30%</strong> faster page loads.</>,
     ],
     tags: ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "Firebase"],

@@ -612,17 +612,24 @@ nav {
 
 /* ---------- PROJECTS ---------- */
 .project-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-  overflow-x: auto;
-  padding-bottom: 12px;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
+}
+
+@media (max-width: 960px) {
+  .project-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .project-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .project-card {
-  flex: 0 0 340px;
-  scroll-snap-align: start;
   border-radius: 16px;
   border: 1px solid var(--border);
   overflow: hidden;
@@ -632,17 +639,28 @@ nav {
 }
 
 .project-visual {
-  height: 160px;
+  display: block;
+  height: 200px;
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.4rem;
-  font-weight: 600;
-  color: #ffffff26;
-  letter-spacing: -0.02em;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
+  background: #ffffff08;
+}
+
+.project-img {
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .project-img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover .project-img {
+    transform: none;
+  }
 }
 
 .project-body {
@@ -683,12 +701,6 @@ nav {
   font-size: 0.9rem;
   line-height: 1.6;
   flex: 1;
-}
-
-@media (max-width: 560px) {
-  .project-card {
-    flex-basis: 82vw;
-  }
 }
 
 /* ---------- CONTACT ---------- */

@@ -44,7 +44,7 @@ export default function Hero() {
           </div>
 
           <p className="hero-tagline">
-            5+ years building scalable, high-performance web apps with
+            4+ years building scalable, high-performance web apps with
             React.js, Next.js, Node.js and MongoDB — from responsive frontends
             to authenticated APIs to AI-powered features, shipped and deployed
             end to end.

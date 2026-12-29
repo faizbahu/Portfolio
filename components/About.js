@@ -4,31 +4,46 @@ import { motion } from "motion/react";
 
 const TECH_GROUPS = [
   {
-    title: "Foundations",
-    tags: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3", "Web Accessibility (WCAG)"],
+    title: "Languages",
+    tags: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"],
   },
   {
     title: "Frontend",
-    tags: ["React.js", "Next.js", "Redux", "Context API", "Tailwind CSS", "Bootstrap"],
+    tags: ["React.js", "Next.js (App Router)", "Redux", "Context API", "Tailwind CSS"],
   },
   {
     title: "Backend",
-    tags: ["Node.js", "Express.js", "MongoDB", "PostgreSQL", "MySQL", "Firebase", "REST APIs"],
+    tags: ["Node.js", "Express.js", "Next.js API Routes", "REST API Design", "GraphQL", "Auth.js"],
   },
   {
-    title: "Testing & Tools",
+    title: "Databases",
+    tags: ["MongoDB (Mongoose)", "PostgreSQL", "MySQL", "Firebase", "Redis"],
+  },
+  {
+    title: "AI / LLM",
+    tags: ["Anthropic Claude API", "OpenAI API", "Prompt Engineering", "AI Content Generation"],
+  },
+  {
+    title: "Integrations",
+    tags: ["Google Places API", "Payment Gateways (Polar.sh)", "Cloudinary", "Resend"],
+  },
+  {
+    title: "DevOps & Testing",
     tags: [
-      "Vitest",
-      "Unit Testing",
       "Git",
-      "GitHub",
       "GitHub Actions",
       "CI/CD",
+      "Docker",
+      "AWS",
       "Vercel",
-      "Figma",
-      "Jira",
-      "Agile/Scrum",
+      "Vitest",
+      "Jest",
+      "React Testing Library",
     ],
+  },
+  {
+    title: "Practices",
+    tags: ["Figma", "Web Accessibility (WCAG)", "Agile/Scrum", "Jira"],
   },
 ];
 
@@ -57,7 +72,7 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           >
             I&apos;m a <strong>Full Stack Developer</strong> with{" "}
-            <strong>5+ years</strong> of experience building scalable,
+            <strong>4+ years</strong> of experience building scalable,
             high-performance web applications using{" "}
             <strong>
               React.js, Next.js, Node.js, Express.js, MongoDB

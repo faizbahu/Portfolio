@@ -1,26 +1,41 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 
 const PROJECTS = [
   {
-    glyph: "M",
+    name: "Map Site Builder",
+    image: "/images/projects/mapsitebuilder.png",
+    stack: ["Next.js", "TypeScript", "MongoDB", "Claude AI", "Google Places API"],
+    desc: "A SaaS that turns a Google Maps business listing into a ready one-page website in about a minute — Claude AI writes the content, with Polar.sh payments, custom subdomains & domains, and an admin dashboard for funnel tracking.",
+    href: "https://mapsitebuilder.com",
+  },
+  {
+    name: "URL Shortener",
+    image: "/images/projects/url-shortener.png",
+    stack: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT"],
+    desc: "A MERN app to generate short links, manage them from a dashboard and redirect visitors — with JWT auth, REST APIs for full CRUD, and click analytics backed by indexed short codes for fast redirects.",
+    href: "https://shrturl-fb.vercel.app",
+  },
+  {
+    name: "Shopping Zone",
+    image: "/images/projects/shopping-zone.png",
+    stack: ["React.js", "Redux", "JavaScript"],
+    desc: "A responsive e-commerce app with a working shopping cart, product filtering, and persisted state via local storage — built end to end in React.",
+    href: "https://faiz-shoppingzone.onrender.com",
+  },
+  {
     name: "Menuly App",
-    stack: ["Next.js", "Firebase", "Tailwind"],
+    image: "/images/projects/menuly.svg",
+    stack: ["Next.js", "Firebase", "Tailwind CSS", "REST APIs"],
     desc: "A meal-planning app that lets users build weekly meal plans through an intuitive interface, cutting manual planning effort with REST-API-backed data.",
     href: "https://menulyapp.com",
   },
   {
-    glyph: "S",
-    name: "Shopping Zone",
-    stack: ["React.js", "Redux", "JavaScript"],
-    desc: "A responsive e-commerce app with a working shopping cart, product filtering, and persisted state via local storage — built end to end in React.",
-    href: "https://faiz-shoppingzone.com",
-  },
-  {
-    glyph: "A",
     name: "Simple AI Food App",
-    stack: ["React.js", "REST APIs", "Tailwind"],
+    image: "/images/projects/ai-food.svg",
+    stack: ["React.js", "REST APIs", "Tailwind CSS"],
     desc: "A responsive food app with an AI-powered recommendation interface, integrating REST APIs to suggest dishes based on user input.",
     href: "https://bitbucket.org",
   },
@@ -54,14 +69,21 @@ export default function Projects() {
                 ease: [0.16, 1, 0.3, 1],
               }}
             >
-              <div
+              <a
                 className="project-visual"
-                style={{
-                  background: `linear-gradient(150deg, #ffffff0f, #ffffff03)`,
-                }}
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.name}`}
               >
-                {project.glyph}
-              </div>
+                <Image
+                  src={project.image}
+                  alt={`${project.name} preview`}
+                  fill
+                  sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw"
+                  className="project-img"
+                />
+              </a>
               <div className="project-body">
                 <div className="project-top">
                   <span className="project-name">{project.name}</span>
